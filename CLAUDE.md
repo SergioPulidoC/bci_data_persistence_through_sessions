@@ -136,7 +136,11 @@ docs/       notes and decision log (no publisher PDFs in git)
 
 Update this section at the end of each session.
 
-- Current stage: 0
+Last updated: 2026-12-28
+
+- Current stage: 0, not started. Setup is finished: `.venv` (Python 3.12), MOABB 1.7.2, data path `D:/eeg_data`, notebook `notebooks/stage0_first_look.ipynb`. No data downloaded yet.
+- Next step: write down the expected shape of `X`, then load person 1 of `BNCI2014_001` with `LeftRightImagery`. Check trials per class and session, and the paradigm's default frequency band.
 - Last result: none
-- Open questions: none
-- Decisions made: none
+- Theory covered: leakage, fit vs transform, CSP + LDA in detail, and why Riemannian distance ignores mixing. Still to review before Stage 1: tangent space and curvature.
+- Open questions: how many trials to use for re-centring (before Stage 2); whether pipeline A uses only the 9 channels from 2017 or all 22 (before Stage 1).
+- Decisions made: see `docs/decision_log.md`. Two predictions about stability, and running pipeline C with and without re-centring.

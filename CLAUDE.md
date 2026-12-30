@@ -136,11 +136,11 @@ docs/       notes and decision log (no publisher PDFs in git)
 
 Update this section at the end of each session.
 
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
-- Current stage: 0, not started. Setup is finished: `.venv` (Python 3.12), MOABB 1.7.2, data path `D:/eeg_data`, notebook `notebooks/stage0_first_look.ipynb`. No data downloaded yet.
-- Next step: write down the expected shape of `X`, then load person 1 of `BNCI2014_001` with `LeftRightImagery`. Check trials per class and session, and the paradigm's default frequency band.
-- Last result: none
-- Theory covered: leakage, fit vs transform, CSP + LDA in detail, and why Riemannian distance ignores mixing. Still to review before Stage 1: tangent space and curvature.
-- Open questions: how many trials to use for re-centring (before Stage 2); whether pipeline A uses only the 9 channels from 2017 or all 22 (before Stage 1).
+- Current stage: 0, in progress. In `notebooks/stage0_first_look.ipynb`, sections 1 to 5 are done (dataset, trials and labels, raw signal, power spectrum). Sections 6 (CSP + LDA decoder) and 7 (summary) are still empty.
+- Next step: write the evaluation plan of section 6 **before any code**: split, steps fitted on training data only, metrics, number of CSP filters, a guess for the score, and the credibility check (decode left vs right from the 3 EOG channels only, and decide beforehand which score would be worrying). Also look at the CSP patterns.
+- Last result: participant 1, session `0train`, 1-40 Hz. With a surface Laplacian there is a mu peak at about 12 Hz, higher for left hand at C3 and for right hand at C4, a smaller difference in beta, and little difference at Cz. In the signal as recorded the differences are small. No decoder score yet, and `1test` has not been analysed.
+- Theory covered: leakage, fit vs transform, CSP + LDA in detail, why Riemannian distance ignores mixing, evoked potentials vs ERD, Welch's method, averaging spectra vs signals, surface Laplacian. Still to review before Stage 1: tangent space and curvature.
+- Open questions: where the 58% chance limit for 144 trials comes from (explain in own words, Stage 0); how many trials to use for re-centring (before Stage 2); whether pipeline A uses only the 9 channels from 2017 or all 22 (before Stage 1).
 - Decisions made: see `docs/decision_log.md`. Two predictions about stability, and running pipeline C with and without re-centring.

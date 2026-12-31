@@ -15,3 +15,6 @@ mne_data/
 *.fif
 *.gdf
 *.edf
+
+# Notebooks that show signals of the 2017 participants
+notebooks/private_*

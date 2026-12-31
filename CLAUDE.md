@@ -33,12 +33,12 @@ Secondary, only if the main question is done: are decoders more *stable* over se
 Pulido Castro & López López, Proc. SPIE 10572, 105720N (2017), doi:10.1117/12.2285960. I may keep the PDF in `docs/` for reference; it must not be committed.
 
 - **Task:** imagine pushing an object vs relax. Two classes only.
-- **EEG:** g.Nautilus, 500 Hz, 9 channels: Cz, Fz, FC1, FC2, C3, C4, CP1, CP2, Pz. Reference right earlobe, ground AFz.
+- **EEG:** g.Nautilus, 9 channels: Cz, Fz, FC1, FC2, C3, C4, CP1, CP2, Pz. The paper says 500 Hz, but the files are at 250 Hz. Reference right earlobe, ground AFz.
 - **Preprocessing:** band-pass 0.5–35 Hz, PCA to 3 components, then ICA on those 3.
 - **Features:** 13 per component, 39 in total: mean, variance, skewness, kurtosis, Hjorth mobility, Hjorth complexity, RMS, and relative power in delta (<4 Hz), theta (4–7), alpha (8–13), beta (13–30), mu (8–12) and gamma (32–100).
 - **Classifier:** SVM with quadratic or cubic kernel, retrained per person and per session.
 - **Training data per session:** 3 recordings of 15 s per class, cut into 1 s windows. That is 6 recordings and 90 windows.
-- **Design:** 8 people started and 6 finished, 6 sessions in one week.
+- **Design:** 8 people started and 6 finished, 6 sessions in one week (in the files, 3.5 to 25 hours apart, over 2 to 4 days).
 - **Results:** mean 10-fold accuracy per session was 77–86%. One participant ranged from 56.7% to 97.8%. Game scores showed no steady improvement for most people.
 
 ### Known weaknesses, which this project should examine
@@ -52,7 +52,17 @@ Pulido Castro & López López, Proc. SPIE 10572, 105720N (2017), doi:10.1117/12.
 
 Checked against MOABB 1.7.2, which needs Python 3.11 or later. Check again if the installed version differs.
 
-### Stage 1: `BNCI2014_001`
+### Stage 1: original 2017 recordings
+
+In `D:/eeg_data/Tesis SPC/SIPAIM/Signals`, one folder per person and session. **Never commit or publish them, and never copy names from the accompanying spreadsheets.** Used only for Stage 1 for now (see `docs/decision_log.md`).
+
+- Each session has `ejecucion1-3.mat` (imagery), `neutro1-3.mat` (relax) and `trainedClassifier.mat`.
+- Each recording has one variable `y`, 19 rows by 3751 samples: row 0 is time (5 to 20 s), rows 1 to 9 are unfiltered EEG with large offsets, rows 10 to 12 look like the accelerometer, and the rest is device data.
+- **Channel order is probably Fz, FC1, FC2, C3, Cz, C4, CP1, CP2, Pz**, not the order in the paper.
+- **Duplicates:** `neutro2` = `neutro3` in person 4, session 5, and in person 6, session 2.
+- The published accuracy of each session is in Table 3 of the paper, to compare with.
+
+### Stages 0 and 1: `BNCI2014_001`
 
 9 people, 2 sessions on different days, 22 EEG channels, 250 Hz. 288 trials per session across left hand, right hand, feet and tongue. **There is no rest class**, so use left vs right hand here.
 
@@ -136,12 +146,12 @@ docs/       notes and decision log (no publisher PDFs in git)
 
 Update this section at the end of each session.
 
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
-- Current stage: 0 is written up in `notebooks/stage0_first_look.ipynb` (all sections). Before committing: Restart and Run All. Stage 1 has not started.
-- Next step: review tangent space and curvature, decide the open questions for Stage 1, and write its plan **before any code** (ordinary 10-fold vs folds grouped by trial, with 1 s windows).
+- Current stage: 0 is finished (`notebooks/stage0_first_look.ipynb`). Stage 1 has not started, but the original 2017 recordings were found and will be used for it.
+- Next step: decide what to do with the duplicated recordings before classifying anything (the prediction of the leakage effect is already in the decision log). Find the consent form of this experiment before publishing results. Also review tangent space and curvature, decide the open questions for Stage 1, and write its plan **before any code** (ordinary 10-fold vs folds grouped by trial, with 1 s windows).
 - Last result: participant 1, CSP (4 filters) + LDA, 8-32 Hz. Within `0train` (one run out): ROC AUC 0.940, balanced accuracy 0.861. From `0train` to `1test`: ROC AUC 0.974, balanced accuracy 0.826, with 99% of left and 67% of right hand trials correct. The ranking holds, but the cut-off seems displaced. `1test` has now been used, so it is no longer unseen for this participant.
 - Credibility check: EOG only gives ROC AUC 0.63-0.65 within `0train`, and 0.48 (8-32 Hz) and 0.59 (no filter) on `1test`. The CSP signals have their peak at 12 Hz on the expected sides. EOG regression was not done and is stated as a limitation.
 - Theory covered: leakage, fit vs transform, CSP + LDA in detail, why Riemannian distance ignores mixing, evoked potentials vs ERD, Welch's method, averaging spectra vs signals, surface Laplacian, range of chance for a given number of test trials (42-58% for 144), ROC AUC vs balanced accuracy, cut-off shift between days and calibration, CSP patterns vs filters. Still to review before Stage 1: tangent space and curvature.
-- Open questions: whether pipeline A uses only the 9 channels from 2017 or all 22, and how many participants to use (before Stage 1); how many trials to use for re-centring (before Stage 2); whether the calibration can be invisible to the user, with known but randomised directions (Stage 3).
-- Decisions made: see `docs/decision_log.md`. Two predictions about stability, and running pipeline C with and without re-centring.
+- Open questions: whether pipeline A uses only the 9 channels from 2017 or all 22 when it runs on `BNCI2014_001`, and how many of its participants to use (before Stage 1); how many trials to use for re-centring (before Stage 2); whether the calibration can be invisible to the user, with known but randomised directions (Stage 3).
+- Decisions made: see `docs/decision_log.md`. Two predictions about stability, and running pipeline C with and without re-centring, and using the original recordings in Stage 1.

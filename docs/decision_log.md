@@ -59,3 +59,43 @@ Decisions and predictions, written down before seeing the results they affect.
 - If the first trials are unbalanced between classes, the new average leans toward one of them.
 
 **Still to decide, before Stage 2:** how many trials to use for the new average.
+
+
+## 2026-12-31: Use the original 2017 recordings in Stage 1
+
+**Status:** decided after checking the format and quality of the files, but before classifying anything. Wording drafted with AI from a discussion.
+
+**Decision:** Stage 1 audits the 2017 method on the original recordings, which were found on an old hard drive. This is an exception to the rule of not adding datasets before Stage 3, because it answers the Stage 1 question better: the size of the leakage can be measured on the data of the paper, not only its direction on other data.
+
+**What the files show**
+
+- 240 recordings of 15 s, 6 per session. Six people have 6 sessions, one has 3 and one has 1, as in the paper.
+- The task was imagined movement ("ejecucion") vs relaxing ("neutro"), according to the paper, the conference slides and my own memory.
+- **Sampling rate:** the files are at 250 Hz. The paper says 500 Hz, but my article about an earlier experiment with the same headset says 250 Hz.
+- **Time between sessions:** 3.5 to 25 hours, with a median of about 5. The cap was removed between sessions.
+- **Order:** the two classes alternate in almost all sessions.
+- **Duplicates:** `neutro2` and `neutro3` are identical in person 4, session 5, and in person 6, session 2.
+- **Channel order:** the order listed in the paper (Cz, Fz, FC1, FC2, C3, C4, CP1, CP2, Pz) does not fit the similarity between signals. The order Fz, FC1, FC2, C3, Cz, C4, CP1, CP2, Pz fits much better, in 36 of 40 sessions. Left and right cannot be told apart with this check, so that part relies on the usual convention.
+
+**Rules**
+
+- The recordings stay outside the repo and are not published. The consent form for this experiment has not been found yet. The one from October 2016 belongs to my thesis experiment, which is a different study.
+- They are only used for Stage 1 for now. The data of the thesis experiment is not used in this project.
+
+**Still to decide, before running anything:** what to do with the duplicated recordings.
+
+
+## 2026-12-31: How large is the leakage in my 2017 study?
+
+**Status:** prediction made before classifying any of the recordings. Wording drafted with AI from my own answer.
+
+**Prediction:** the mean accuracy, 77-86% in the paper, will drop to about 70% when no recording is in both train and test.
+
+**Why:** part of the published accuracy comes from windows of the same recording being in train and test. However, the participants could control the game and pass through some of the hoops, so the system must have detected some motor imagery.
+
+**Weak points**
+
+- The study did not measure how many hoops a random or fixed control would get, so the score of the game (3.3 of 10 on average) cannot be compared with chance.
+- Even if the control was real, it could come from something other than imagery, such as muscle activity or blinks.
+
+**Result:** pending (Stage 1).

@@ -136,11 +136,12 @@ docs/       notes and decision log (no publisher PDFs in git)
 
 Update this section at the end of each session.
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
-- Current stage: 0, in progress. In `notebooks/stage0_first_look.ipynb`, sections 1 to 5 are done (dataset, trials and labels, raw signal, power spectrum). Sections 6 (CSP + LDA decoder) and 7 (summary) are still empty.
-- Next step: write the evaluation plan of section 6 **before any code**: split, steps fitted on training data only, metrics, number of CSP filters, a guess for the score, and the credibility check (decode left vs right from the 3 EOG channels only, and decide beforehand which score would be worrying). Also look at the CSP patterns.
-- Last result: participant 1, session `0train`, 1-40 Hz. With a surface Laplacian there is a mu peak at about 12 Hz, higher for left hand at C3 and for right hand at C4, a smaller difference in beta, and little difference at Cz. In the signal as recorded the differences are small. No decoder score yet, and `1test` has not been analysed.
-- Theory covered: leakage, fit vs transform, CSP + LDA in detail, why Riemannian distance ignores mixing, evoked potentials vs ERD, Welch's method, averaging spectra vs signals, surface Laplacian, range of chance for a given number of test trials (42-58% for 144). Still to review before Stage 1: tangent space and curvature.
-- Open questions: how many trials to use for re-centring (before Stage 2); whether pipeline A uses only the 9 channels from 2017 or all 22 (before Stage 1).
+- Current stage: 0 is written up in `notebooks/stage0_first_look.ipynb` (all sections). Before committing: Restart and Run All. Stage 1 has not started.
+- Next step: review tangent space and curvature, decide the open questions for Stage 1, and write its plan **before any code** (ordinary 10-fold vs folds grouped by trial, with 1 s windows).
+- Last result: participant 1, CSP (4 filters) + LDA, 8-32 Hz. Within `0train` (one run out): ROC AUC 0.940, balanced accuracy 0.861. From `0train` to `1test`: ROC AUC 0.974, balanced accuracy 0.826, with 99% of left and 67% of right hand trials correct. The ranking holds, but the cut-off seems displaced. `1test` has now been used, so it is no longer unseen for this participant.
+- Credibility check: EOG only gives ROC AUC 0.63-0.65 within `0train`, and 0.48 (8-32 Hz) and 0.59 (no filter) on `1test`. The CSP signals have their peak at 12 Hz on the expected sides. EOG regression was not done and is stated as a limitation.
+- Theory covered: leakage, fit vs transform, CSP + LDA in detail, why Riemannian distance ignores mixing, evoked potentials vs ERD, Welch's method, averaging spectra vs signals, surface Laplacian, range of chance for a given number of test trials (42-58% for 144), ROC AUC vs balanced accuracy, cut-off shift between days and calibration, CSP patterns vs filters. Still to review before Stage 1: tangent space and curvature.
+- Open questions: whether pipeline A uses only the 9 channels from 2017 or all 22, and how many participants to use (before Stage 1); how many trials to use for re-centring (before Stage 2); whether the calibration can be invisible to the user, with known but randomised directions (Stage 3).
 - Decisions made: see `docs/decision_log.md`. Two predictions about stability, and running pipeline C with and without re-centring.

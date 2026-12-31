@@ -60,6 +60,7 @@ In `D:/eeg_data/Tesis SPC/SIPAIM/Signals`, one folder per person and session. **
 - Each recording has one variable `y`, 19 rows by 3751 samples: row 0 is time (5 to 20 s), rows 1 to 9 are unfiltered EEG with large offsets, rows 10 to 12 look like the accelerometer, and the rest is device data.
 - **Channel order is probably Fz, FC1, FC2, C3, Cz, C4, CP1, CP2, Pz**, not the order in the paper.
 - **Duplicates:** `neutro2` = `neutro3` in person 4, session 5, and in person 6, session 2.
+- **Broken channels** (more than half of the 1 s windows above 100 µV): person 1, session 3 and person 3, session 3 (almost all channels), person 2, sessions 1 and 3 (Cz), and person 6, session 1 (C4). The other 35 sessions are clean.
 - The published accuracy of each session is in Table 3 of the paper, to compare with.
 
 ### Stages 0 and 1: `BNCI2014_001`
@@ -149,7 +150,8 @@ Update this section at the end of each session.
 Last updated: 2026-12-31
 
 - Current stage: 0 is finished (`notebooks/stage0_first_look.ipynb`). Stage 1 has not started, but the original 2017 recordings were found and will be used for it.
-- Next step: decide what to do with the duplicated recordings before classifying anything (the prediction of the leakage effect is already in the decision log). Find the consent form of this experiment before publishing results. Also review tangent space and curvature, decide the open questions for Stage 1, and write its plan **before any code** (ordinary 10-fold vs folds grouped by trial, with 1 s windows).
+- 2017 data, first look (`notebooks/private_2017_data_quality.ipynb`, written by AI, ignored by git, no classification): mu at C3 is lower during imagery than while relaxing in all 8 people (median ratio 0.78), but it varies a lot between sessions.
+- Next step: decide what to do with the duplicated recordings and the 5 sessions with broken channels before classifying anything (the prediction of the leakage effect is already in the decision log). Find the consent form of this experiment before publishing results. Also review tangent space and curvature, decide the open questions for Stage 1, and write its plan **before any code** (ordinary 10-fold vs folds grouped by trial, with 1 s windows).
 - Last result: participant 1, CSP (4 filters) + LDA, 8-32 Hz. Within `0train` (one run out): ROC AUC 0.940, balanced accuracy 0.861. From `0train` to `1test`: ROC AUC 0.974, balanced accuracy 0.826, with 99% of left and 67% of right hand trials correct. The ranking holds, but the cut-off seems displaced. `1test` has now been used, so it is no longer unseen for this participant.
 - Credibility check: EOG only gives ROC AUC 0.63-0.65 within `0train`, and 0.48 (8-32 Hz) and 0.59 (no filter) on `1test`. The CSP signals have their peak at 12 Hz on the expected sides. EOG regression was not done and is stated as a limitation.
 - Theory covered: leakage, fit vs transform, CSP + LDA in detail, why Riemannian distance ignores mixing, evoked potentials vs ERD, Welch's method, averaging spectra vs signals, surface Laplacian, range of chance for a given number of test trials (42-58% for 144), ROC AUC vs balanced accuracy, cut-off shift between days and calibration, CSP patterns vs filters. Still to review before Stage 1: tangent space and curvature.
